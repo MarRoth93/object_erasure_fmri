@@ -1,0 +1,40 @@
+name: objerase_nsd
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  # Keep conda solve minimal and stable on HPC.
+  - python=3.10
+  - pip
+  - pytorch=2.5.*
+  - torchvision=0.20.*
+  - pytorch-cuda=12.1
+  - libstdcxx-ng>=13
+  - libgcc-ng>=13
+  - pip:
+      - numpy<2.3
+      - scipy
+      - pandas
+      - scikit-learn
+      - h5py
+      - nibabel
+      - nilearn
+      - pyyaml
+      - pytorch-lightning
+      - transformers>=4.56,<5
+      - timm>=1.0.20
+      - diffusers>=0.27
+      - accelerate>=0.28
+      - safetensors>=0.4
+      - open_clip_torch
+      # optional: add xformers later if needed for speed
+      - opencv-python-headless
+      - pillow
+      - hydra-core
+      - tensorboard
+      - matplotlib
+      - seaborn
+      - jupyter
+      - joblib
+      - pyarrow

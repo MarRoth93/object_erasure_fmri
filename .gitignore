@@ -1,0 +1,59 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled extensions
+*.so
+
+# Virtual environments and local Python installs
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Packaging/build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checker / linter / formatter caches
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project-generated artifacts (repo root)
+/logs/
+/outputs/
+
+# SLURM job output files (if produced in repo)
+/slurm/*.out
+/slurm/*.err
+/slurm/*.log
+
+# Optional local data/cache directories (repo root only)
+/data/
+/cache/

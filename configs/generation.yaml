@@ -1,0 +1,15 @@
+reconstruction:
+  model_id: lambdalabs/sd-image-variations-diffusers
+  num_inference_steps: 50
+  guidance_scale: 3.0
+
+inpainting:
+  model_id: runwayml/stable-diffusion-inpainting
+  num_inference_steps: 40
+  guidance_scale: 7.5
+  prompt: "high quality natural scene, coherent background"
+  negative_prompt: "artifact, distorted, blurry"
+
+segmentation:
+  threshold_quantile: 0.85
+  min_area_pixels: 256

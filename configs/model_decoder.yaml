@@ -1,0 +1,11 @@
+ridge:
+  alpha_clip: 1000.0
+  alpha_dino: 1000.0
+
+mlp:
+  hidden_dim: 4096
+  dropout: 0.2
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  epochs: 30
+  batch_size: 128

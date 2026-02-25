@@ -1,0 +1,48 @@
+project:
+  cluster_project_root: /home/rothermm/object_erasure
+  scratch_root: /home/rothermm/object_erasure
+  subject: subj01
+  subject_num: 1
+
+paths:
+  nsd_design_dir: /home/rothermm/brain-diffuser/data/nsddata/experiments/nsd
+  stimuli_hdf5: /home/rothermm/brain-diffuser/data/nsddata_stimuli/stimuli/nsd/nsd_stimuli.hdf5
+  betas_dir: /home/rothermm/brain-diffuser/data/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR
+  roi_dir: /home/rothermm/brain-diffuser/data/nsddata/ppdata/subj01/func1pt8mm/roi
+  processed_subject_dir: /home/rothermm/brain-diffuser/data/processed_data/subj01
+
+roi:
+  preferred_mask: nsdgeneral
+  visual_roi_keywords:
+    - v1
+    - v2
+    - v3
+    - v4
+    - loc
+    - floc
+    - hvc
+    - nsdgeneral
+
+outputs:
+  manifest: /home/rothermm/object_erasure/outputs/manifests/subj01_manifest.parquet
+  clip_latents: /home/rothermm/object_erasure/outputs/features/clip_latents_subj01.pt
+  dino_latents: /home/rothermm/object_erasure/outputs/features/dino_latents_subj01.pt
+  decoder_dir: /home/rothermm/object_erasure/outputs/models/decoder
+  encoder_dir: /home/rothermm/object_erasure/outputs/models/encoder
+  predicted_dir: /home/rothermm/object_erasure/outputs/predictions
+  reconstruction_dir: /home/rothermm/object_erasure/outputs/reconstructions
+  mask_dir: /home/rothermm/object_erasure/outputs/masks
+  inpaint_dir: /home/rothermm/object_erasure/outputs/inpainted
+  analysis_dir: /home/rothermm/object_erasure/outputs/analysis
+
+loader:
+  num_workers: 8
+  image_size: 224
+  pin_memory: true
+
+extraction:
+  clip_batch_size: 64
+  dino_batch_size: 1
+  dino_backend: transformers
+  # Largest natural-image DINOv3 checkpoint (ViT-7B/16).
+  dino_model: facebook/dinov3-vit7b16-pretrain-lvd1689m

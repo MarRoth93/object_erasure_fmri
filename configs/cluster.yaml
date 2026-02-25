@@ -1,0 +1,9 @@
+cluster:
+  project_root: /home/rothermm/object_erasure
+  scratch_root: /home/rothermm/object_erasure
+  log_dir: /home/rothermm/object_erasure/logs
+  partition_default: normal
+  env_name: objerase_nsd
+  module_candidates:
+    - cuda
+    - miniconda
