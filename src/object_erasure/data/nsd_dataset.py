@@ -108,6 +108,7 @@ def build_phase_a_datasets(data_cfg: dict[str, Any]) -> PhaseADatasets:
         processed_subject_dir=data_cfg["paths"]["processed_subject_dir"],
         subject_num=int(data_cfg["project"]["subject_num"]),
         preferred_mask=data_cfg["roi"].get("preferred_mask", "nsdgeneral"),
+        nsd_design_dir=data_cfg["paths"].get("nsd_design_dir"),
     )
 
     image_size = int(data_cfg.get("loader", {}).get("image_size", 224))

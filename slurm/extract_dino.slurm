@@ -27,13 +27,16 @@ module purge
 module load cuda
 module load miniconda
 
+# Conda activate hooks may reference unset vars (e.g., MKL_INTERFACE_LAYER).
+set +u
 source "${CONDA_ROOT}/bin/activate"
 eval "$(conda shell.bash hook)"
 conda activate objerase_nsd
+set -u
 echo "Activated Conda environment: $(which python)"
 
 overall_status=0
-python scripts/extraction.py --mode dino --split all --dino-backend transformers --dino-model facebook/dinov3-vit7b16-pretrain-lvd1689m --dino-batch-size 1 \
+python -u scripts/extraction.py --mode dino --split all --dino-backend transformers --dino-model facebook/dinov2-giant --dino-batch-size 1 \
   2>&1 | tee "$LOG_DIR/${SLURM_JOB_NAME}_${SLURM_JOB_ID}.log" || overall_status=$?
 
 echo "==== Job end: $(date), status=${overall_status} ===="

@@ -51,6 +51,7 @@ def main() -> None:
         processed_subject_dir=cfg["paths"]["processed_subject_dir"],
         subject_num=int(cfg["project"]["subject_num"]),
         preferred_mask=cfg["roi"].get("preferred_mask", "nsdgeneral"),
+        nsd_design_dir=cfg["paths"].get("nsd_design_dir"),
     )
 
     train_u, test_u, all_u = split_unique_stim_ids(split_data)
@@ -89,17 +90,30 @@ def main() -> None:
         dino_backend = args.dino_backend or extraction_cfg.get("dino_backend", "transformers")
         dino_model = args.dino_model or extraction_cfg.get(
             "dino_model",
-            "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+            "facebook/dinov2-giant",
         )
         dino_cfg = DinoExtractionConfig(
             model_name=dino_model,
             backend=dino_backend,
             batch_size=dino_batch_size,
-            num_workers=int(cfg.get("loader", {}).get("num_workers", 8)),
+            num_workers=int(extraction_cfg.get("dino_num_workers", cfg.get("loader", {}).get("num_workers", 2))),
             image_size=int(cfg.get("loader", {}).get("image_size", 224)),
+            pin_memory=bool(extraction_cfg.get("dino_pin_memory", cfg.get("loader", {}).get("pin_memory", False))),
+            prefetch_factor=int(extraction_cfg.get("dino_prefetch_factor", 1)),
+            output_dtype=str(extraction_cfg.get("dino_output_dtype", "float16")),
+            max_output_gb=extraction_cfg.get("dino_max_output_gb", 96.0),
         )
         dino_out = cfg["outputs"]["dino_latents"]
         ensure_dir(Path(dino_out).parent)
+        log.info(
+            "DINO extraction config: model=%s backend=%s batch=%d workers=%d dtype=%s max_output_gb=%s",
+            dino_cfg.model_name,
+            dino_cfg.backend,
+            dino_cfg.batch_size,
+            dino_cfg.num_workers,
+            dino_cfg.output_dtype,
+            dino_cfg.max_output_gb,
+        )
         payload = extract_dino_latents(
             stim_ids=selected,
             hdf5_path=cfg["paths"]["stimuli_hdf5"],

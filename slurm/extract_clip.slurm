@@ -27,9 +27,12 @@ module purge
 module load cuda
 module load miniconda
 
+# Conda activate hooks may reference unset vars (e.g., MKL_INTERFACE_LAYER).
+set +u
 source "${CONDA_ROOT}/bin/activate"
 eval "$(conda shell.bash hook)"
 conda activate objerase_nsd
+set -u
 echo "Activated Conda environment: $(which python)"
 
 overall_status=0

@@ -44,5 +44,13 @@ extraction:
   clip_batch_size: 64
   dino_batch_size: 1
   dino_backend: transformers
-  # Largest natural-image DINOv3 checkpoint (ViT-7B/16).
-  dino_model: facebook/dinov3-vit7b16-pretrain-lvd1689m
+  # Largest DINOv2 checkpoint (ViT-giant).
+  dino_model: facebook/dinov2-giant
+  # Lower worker fan-out to reduce host-memory pressure.
+  dino_num_workers: 2
+  dino_pin_memory: false
+  dino_prefetch_factor: 1
+  # Save latents in fp16 to cut memory/storage footprint.
+  dino_output_dtype: float16
+  # Fail fast before allocation if predicted latent tensor would exceed this size.
+  dino_max_output_gb: 96.0

@@ -75,6 +75,7 @@ def main() -> None:
         processed_subject_dir=cfg["paths"]["processed_subject_dir"],
         subject_num=int(cfg["project"]["subject_num"]),
         preferred_mask=cfg["roi"].get("preferred_mask", "nsdgeneral"),
+        nsd_design_dir=cfg["paths"].get("nsd_design_dir"),
     )
 
     clip_ids, clip_latents = _load_latent_payload(cfg["outputs"]["clip_latents"])
