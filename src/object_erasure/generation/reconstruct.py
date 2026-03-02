@@ -25,7 +25,9 @@ def reconstruct_from_clip_embedding(
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.float16 if device.startswith("cuda") else torch.float32
 
-    pipe = StableDiffusionImageVariationPipeline.from_pretrained(model_id, torch_dtype=dtype)
+    pipe = StableDiffusionImageVariationPipeline.from_pretrained(
+        model_id, torch_dtype=dtype, use_safetensors=True,
+    )
     pipe = pipe.to(device)
 
     emb = torch.tensor(clip_embedding, dtype=dtype, device=device)

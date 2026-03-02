@@ -16,10 +16,10 @@ echo "Submitted extract_dino: $jid2"
 jid3=$(sbatch --dependency=afterok:${jid1}:${jid2} train_decoder_ridge.slurm | awk '{print $4}')
 echo "Submitted train_decoder_ridge: $jid3"
 
-jid4=$(sbatch --dependency=afterok:${jid3} train_decoder_mlp.slurm | awk '{print $4}')
-echo "Submitted train_decoder_mlp: $jid4"
+# jid4=$(sbatch --dependency=afterok:${jid3} train_decoder_mlp.slurm | awk '{print $4}')
+# echo "Submitted train_decoder_mlp: $jid4"
 
-jid5=$(sbatch --dependency=afterok:${jid4} reconstruct.slurm | awk '{print $4}')
+jid5=$(sbatch --dependency=afterok:${jid3} reconstruct.slurm | awk '{print $4}')
 echo "Submitted reconstruct: $jid5"
 
 jid6=$(sbatch --dependency=afterok:${jid5} inpaint.slurm | awk '{print $4}')

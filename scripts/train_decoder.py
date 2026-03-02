@@ -95,6 +95,8 @@ def main() -> None:
 
     if args.model == "ridge":
         ridge_cfg = model_cfg.get("ridge", {})
+        alpha_clip = ridge_cfg.get("alpha_clip_grid", ridge_cfg.get("alpha_clip", 1000.0))
+        alpha_dino = ridge_cfg.get("alpha_dino_grid", ridge_cfg.get("alpha_dino", 1000.0))
         result = train_ridge_decoder(
             x_train=x_train,
             y_clip_train=y_clip_train,
@@ -102,8 +104,8 @@ def main() -> None:
             x_test=x_test,
             y_clip_test=y_clip_test,
             y_dino_test=y_dino_test,
-            alpha_clip=float(ridge_cfg.get("alpha_clip", 1000.0)),
-            alpha_dino=float(ridge_cfg.get("alpha_dino", 1000.0)),
+            alpha_clip=alpha_clip,
+            alpha_dino=alpha_dino,
         )
 
         out_dir = model_root / "ridge"

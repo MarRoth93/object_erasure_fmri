@@ -1,6 +1,8 @@
 ridge:
   alpha_clip: 1000.0
   alpha_dino: 1000.0
+  alpha_clip_grid: [1000.0, 5000.0, 10000.0, 50000.0, 100000.0]
+  alpha_dino_grid: [1000.0, 5000.0, 10000.0, 50000.0, 100000.0]
 
 mlp:
   hidden_dim: 4096
